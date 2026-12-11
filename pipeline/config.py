@@ -9,4 +9,4 @@ class Settings:
     warehouse_path: Path = field(default_factory=lambda: Path(os.getenv("PIPELINE_WAREHOUSE", "data/warehouse.db")))
     quarantine_dir: Path = field(default_factory=lambda: Path(os.getenv("PIPELINE_QUARANTINE_DIR", "data/quarantine")))
     max_reject_ratio: float = field(default_factory=lambda: float(os.getenv("PIPELINE_MAX_REJECT_RATIO", "0.05")))
-    currencies: frozenset[str] = frozenset({"USD", "EUR", "GBP"})
+    currencies: frozenset[str] = frozenset({"USD", "EUR", "GBP", "INR"})

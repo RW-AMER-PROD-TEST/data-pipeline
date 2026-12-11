@@ -36,7 +36,7 @@ def parse_row(row: dict, currencies: frozenset[str]) -> Order:
     status = row["status"].lower()
     if status not in VALID_STATUSES:
         raise ValueError(f"unknown status {row['status']!r}")
-    currency = row["currency"].upper()
+    currency = row["currency"].strip().upper()
     if currency not in currencies:
         raise ValueError(f"unsupported currency {row['currency']!r}")
     try:
